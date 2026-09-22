@@ -36,8 +36,16 @@ public class GalleryController : MonoBehaviour
     {
         Debug.Log(" нопка ButPlay была нажата");
     }
-    public void onClickButImport()
+    public async void onClickButImport()
     {
         Debug.Log(" нопка ButImport была нажата");
+
+        //string filePath =
+        //await FilePickerService.PickModelFile();
+
+        //if (string.IsNullOrEmpty(filePath))
+        //    return;
+
+        //await modelImportManager.ImportModel(filePath);
     }
 }

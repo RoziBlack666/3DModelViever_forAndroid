@@ -12,8 +12,7 @@ public class OBJImporter : IModelImporter
 
     public async Task<GameObject> ImportAsync(string filePath)
     {
-        string[] lines =
-            await File.ReadAllLinesAsync(filePath);
+        string[] lines = await File.ReadAllLinesAsync(filePath);
 
         List<Vector3> vertices = new List<Vector3>();
 

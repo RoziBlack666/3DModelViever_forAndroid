@@ -72,19 +72,26 @@ public class ThemeController : MonoBehaviour
         button.ToggleButtonState(CurrentTheme);
     }
 
+    public void SetButtonEnabledOrDisabled(ThemeUIElement button, bool enabled)
+    {
+        if (button == null)
+            return;
+
+        button.SetButtonStateForBut(enabled, CurrentTheme);
+    }
 
     public void SetButtonEnabled(ThemeUIElement button)
     {
         if (button == null)
             return;
 
-        button.SetButtonState(true, CurrentTheme);        
+        button.SetButtonStateForSmallBut(true, CurrentTheme);        
     }
     public void SetButtonDisabled(ThemeUIElement button)
     {
         if (button == null)
             return;
 
-        button.SetButtonState(false, CurrentTheme);
+        button.SetButtonStateForSmallBut(false, CurrentTheme);
     }
 }

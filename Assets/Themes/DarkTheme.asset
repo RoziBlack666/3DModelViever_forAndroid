@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeData
   ThemeName: DarkTheme
   Base: {r: 0.2, g: 0.2, b: 0.2, a: 1}
-  DisabledBut: {r: 0.7, g: 0.7, b: 0.7, a: 1}
-  EnabledBut: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
+  DisabledBut: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
+  EnabledBut: {r: 0.69803923, g: 0.69803923, b: 0.69803923, a: 1}
   DisabledBitBut: {r: 0.03137255, g: 0.03137255, b: 0.03137255, a: 1}
   EnabledBitBut: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   ImageInMenuBase: {r: 0.2, g: 0.2, b: 0.2, a: 0.4}

@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 59153581}
   - component: {fileID: 59153580}
   - component: {fileID: 59153579}
+  - component: {fileID: 59153582}
   m_Layer: 5
   m_Name: ScrollRect
   m_TagString: Untagged
@@ -228,6 +229,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 59153577}
   m_CullTransparentMesh: 1
+--- !u!114 &59153582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59153577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 9
+  isEnabled: 0
 --- !u!1 &124302759
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,6 +254,7 @@ GameObject:
   - component: {fileID: 124302760}
   - component: {fileID: 124302762}
   - component: {fileID: 124302761}
+  - component: {fileID: 124302763}
   m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
@@ -303,6 +319,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 124302759}
   m_CullTransparentMesh: 1
+--- !u!114 &124302763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124302759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 3
+  isEnabled: 0
 --- !u!1 &159398169
 GameObject:
   m_ObjectHideFlags: 0
@@ -404,6 +434,7 @@ GameObject:
   - component: {fileID: 172240594}
   - component: {fileID: 172240596}
   - component: {fileID: 172240595}
+  - component: {fileID: 172240597}
   m_Layer: 5
   m_Name: Gallery
   m_TagString: Untagged
@@ -469,6 +500,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 172240593}
   m_CullTransparentMesh: 1
+--- !u!114 &172240597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172240593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 9
+  isEnabled: 0
 --- !u!1 &256543439
 GameObject:
   m_ObjectHideFlags: 0
@@ -610,6 +655,7 @@ Transform:
   - {fileID: 337350892}
   - {fileID: 1378740566}
   - {fileID: 256543440}
+  - {fileID: 1059448334}
   - {fileID: 1304004072}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -718,6 +764,7 @@ GameObject:
   - component: {fileID: 357076994}
   - component: {fileID: 357076996}
   - component: {fileID: 357076995}
+  - component: {fileID: 357076997}
   m_Layer: 5
   m_Name: ImageImport
   m_TagString: Untagged
@@ -782,6 +829,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 357076993}
   m_CullTransparentMesh: 1
+--- !u!114 &357076997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357076993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 2
+  isEnabled: 0
 --- !u!1 &423886462
 GameObject:
   m_ObjectHideFlags: 0
@@ -1101,6 +1162,7 @@ GameObject:
   - component: {fileID: 464114728}
   - component: {fileID: 464114730}
   - component: {fileID: 464114729}
+  - component: {fileID: 464114731}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -1169,6 +1231,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 464114727}
   m_CullTransparentMesh: 1
+--- !u!114 &464114731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464114727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 8
+  isEnabled: 0
 --- !u!1 &510450868
 GameObject:
   m_ObjectHideFlags: 0
@@ -1180,6 +1256,7 @@ GameObject:
   - component: {fileID: 510450869}
   - component: {fileID: 510450871}
   - component: {fileID: 510450870}
+  - component: {fileID: 510450872}
   m_Layer: 5
   m_Name: ImagePlay
   m_TagString: Untagged
@@ -1244,6 +1321,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 510450868}
   m_CullTransparentMesh: 1
+--- !u!114 &510450872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510450868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 1
+  isEnabled: 0
 --- !u!1 &634172397
 GameObject:
   m_ObjectHideFlags: 0
@@ -1255,6 +1346,7 @@ GameObject:
   - component: {fileID: 634172398}
   - component: {fileID: 634172400}
   - component: {fileID: 634172399}
+  - component: {fileID: 634172401}
   m_Layer: 5
   m_Name: PanelUp
   m_TagString: Untagged
@@ -1321,6 +1413,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 634172397}
   m_CullTransparentMesh: 1
+--- !u!114 &634172401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 634172397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 0
+  isEnabled: 0
 --- !u!1 &686882147
 GameObject:
   m_ObjectHideFlags: 0
@@ -1536,6 +1642,7 @@ GameObject:
   - component: {fileID: 843645807}
   - component: {fileID: 843645809}
   - component: {fileID: 843645808}
+  - component: {fileID: 843645810}
   m_Layer: 5
   m_Name: ImageTrash
   m_TagString: Untagged
@@ -1600,6 +1707,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 843645806}
   m_CullTransparentMesh: 1
+--- !u!114 &843645810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 843645806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 1
+  isEnabled: 0
 --- !u!1 &961512689
 GameObject:
   m_ObjectHideFlags: 0
@@ -1633,6 +1754,9 @@ MonoBehaviour:
   butPlay: {fileID: 1678365438}
   butImport: {fileID: 450535892}
   butBack: {fileID: 1433131813}
+  imageTrash: {fileID: 843645810}
+  imagePlay: {fileID: 510450872}
+  themeController: {fileID: 1059448335}
 --- !u!4 &961512691
 Transform:
   m_ObjectHideFlags: 0
@@ -1659,6 +1783,7 @@ GameObject:
   - component: {fileID: 1028695048}
   - component: {fileID: 1028695050}
   - component: {fileID: 1028695049}
+  - component: {fileID: 1028695051}
   m_Layer: 5
   m_Name: ImageBackground
   m_TagString: Untagged
@@ -1723,6 +1848,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1028695047}
   m_CullTransparentMesh: 1
+--- !u!114 &1028695051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028695047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 7
+  isEnabled: 0
+--- !u!1 &1059448333
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1059448334}
+  - component: {fileID: 1059448335}
+  m_Layer: 0
+  m_Name: ThemeController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1059448334
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059448333}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.70617, y: -13.11144, z: 100}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 312423738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1059448335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059448333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e709d97d85fcd447a22b9512b4160ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeController
+  elements:
+  - {fileID: 124302763}
+  - {fileID: 357076997}
+  - {fileID: 1028695051}
+  - {fileID: 59153582}
+  - {fileID: 172240597}
+  - {fileID: 510450872}
+  - {fileID: 843645810}
+  - {fileID: 464114731}
+  - {fileID: 1368890963}
+  - {fileID: 634172401}
 --- !u!1 &1061254600
 GameObject:
   m_ObjectHideFlags: 0
@@ -1890,6 +2084,7 @@ GameObject:
   - component: {fileID: 1368890960}
   - component: {fileID: 1368890962}
   - component: {fileID: 1368890961}
+  - component: {fileID: 1368890963}
   m_Layer: 5
   m_Name: ImageBack
   m_TagString: Untagged
@@ -1954,6 +2149,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1368890959}
   m_CullTransparentMesh: 1
+--- !u!114 &1368890963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368890959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 3
+  isEnabled: 0
 --- !u!1 &1378740565
 GameObject:
   m_ObjectHideFlags: 0
@@ -2773,6 +2982,7 @@ GameObject:
   - component: {fileID: 1700741900}
   - component: {fileID: 1700741902}
   - component: {fileID: 1700741901}
+  - component: {fileID: 1700741903}
   m_Layer: 5
   m_Name: PanelDown
   m_TagString: Untagged
@@ -2840,6 +3050,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1700741899}
   m_CullTransparentMesh: 1
+--- !u!114 &1700741903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700741899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 212c4da22458c174d815deeeeffe3ef8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
+  colorType: 0
+  isEnabled: 0
 --- !u!1 &1803204277
 GameObject:
   m_ObjectHideFlags: 0
@@ -2892,6 +3116,9 @@ MonoBehaviour:
   butPlay: {fileID: 1678365438}
   butImport: {fileID: 450535892}
   butBack: {fileID: 1433131813}
+  imageTrash: {fileID: 843645810}
+  imagePlay: {fileID: 510450872}
+  themeController: {fileID: 1059448335}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

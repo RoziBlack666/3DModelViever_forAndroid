@@ -9,9 +9,15 @@ public class GalleryUI : MonoBehaviour
     [SerializeField] private GameObject butImport;
     [SerializeField] private GameObject butBack;
 
+    [Header("ThemeUI")]
+    [SerializeField] private ThemeUIElement imageTrash;
+    [SerializeField] private ThemeUIElement imagePlay;
+
+    [Header("ThemeController")]
+    [SerializeField] private ThemeController themeController;
+
     private void Awake()
     {
-        //  нопки всегда видимы.
         SetPreviewMode(false);
     }
 
@@ -24,11 +30,13 @@ public class GalleryUI : MonoBehaviour
     public void SetEnabledButTrash(bool enabled)
     {
         SetButtonState(butTrash, enabled);
+        themeController.SetButtonEnabledOrDisabled(imageTrash, enabled);
     }
 
     public void SetEnabledButPlay(bool enabled)
     {
         SetButtonState(butPlay, enabled);
+        themeController.SetButtonEnabledOrDisabled(imagePlay, enabled);
     }
 
     private void SetButtonState(GameObject buttonObject, bool enabled)
@@ -43,13 +51,15 @@ public class GalleryUI : MonoBehaviour
     }
 
     // —овместимость со старыми вызовами.
-    public void setEnabledButTrash(bool enabled)
+    public void setenabledbuttrash(bool enabled)
     {
-        SetEnabledButTrash(enabled);
+        setenabledbuttrash(enabled);
+        themeController.SetButtonEnabledOrDisabled(imageTrash, enabled);
     }
 
-    public void setEnabledButPlay(bool enabled)
+    public void setenabledbutplay(bool enabled)
     {
-        SetEnabledButPlay(enabled);
+        setenabledbutplay(enabled);
+        themeController.SetButtonEnabledOrDisabled(imagePlay, enabled);
     }
 }

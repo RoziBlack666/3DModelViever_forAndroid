@@ -103,8 +103,20 @@ public class ThemeUIElement : MonoBehaviour
         ApplyButtonState(theme);
     }
 
-
-    public void SetButtonState(bool enabled, ThemeData theme)
+    public void SetButtonStateForBut(bool enabled, ThemeData theme)
+    {
+        isEnabled = enabled;
+        if (enabled)
+        {
+            colorType = ThemeColorType.EnabledButton;
+        }
+        else
+        {
+            colorType = ThemeColorType.DisabledButton;
+        }
+        ApplyButtonState(theme);
+    }
+    public void SetButtonStateForSmallBut(bool enabled, ThemeData theme)
     {
         isEnabled = enabled;
         if (enabled) 

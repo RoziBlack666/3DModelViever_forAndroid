@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class GalleryController : MonoBehaviour
 {
@@ -12,22 +13,27 @@ public class GalleryController : MonoBehaviour
     [SerializeField] private Transform cardsContainer;
     [SerializeField] private GameObject modelCardPrefab;
 
+    [Header("Preview")]
+    [SerializeField] private GalleryPreviewController previewController;
+    [SerializeField] private GallerySwipeController swipeController;
+
     [Header("Scene")]
     [SerializeField] private SceneController sceneController;
 
 
-    // Созданные карточки: ID модели -> объект карточки.
+    // ID модели -> карточка.
     private readonly Dictionary<string, GameObject> modelCards = new Dictionary<string, GameObject>();
-
 
     private void OnEnable()
     {
         SubscribeToImportEvents();
     }
+
     private void OnDisable()
     {
         UnsubscribeFromImportEvents();
     }
+
     private void Start()
     {
         Initialize();
@@ -35,12 +41,93 @@ public class GalleryController : MonoBehaviour
         LoadAllModels();
     }
 
+    private void Update()
+    {
+        // Аппаратная кнопка Back на Android.
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            HandleBackButton();
+        }
+    }
+
+    private void Initialize()
+    {
+        if (galleryUI == null || cardsContainer == null || modelCardPrefab == null || previewController == null)
+        {
+            Debug.LogError(
+                "GalleryController: Не назначены необходимые компоненты."
+            );
+
+            return;
+        }
+
+        if (previewController == null)
+        {
+            Debug.LogError("GalleryController: PreviewController не назначен!");
+            return;
+        }
+
+        if (swipeController == null)
+        {
+            Debug.LogError("GalleryController: SwipeController не назначен!");
+            return;
+        }
+
+        swipeController.Initialize(previewController);
+
+        // Подключаем обработчик свайпов.
+        if (swipeController != null)
+        {
+            swipeController.Initialize(previewController);
+        }
+
+        // Начальное состояние интерфейса.
+        galleryUI.SetPreviewMode(false);
+
+        previewController.ClearItems();
+
+    }
+
+    // Обработка аппаратной кнопки Back.
+    private void HandleBackButton()
+    {
+        if (previewController != null &&
+            previewController.IsOpened)
+        {
+            ClosePreview();
+        }
+        else
+        {
+            onClickButBack();
+        }
+    }
+
+    // Возврат из предпросмотра.
+    public void ClosePreview()
+    {
+        if (previewController == null)
+            return;
+
+        previewController.Close();
+
+        galleryUI.SetPreviewMode(false);
+    }
+
+    // Переход в главное меню.
     public void onClickButBack()
     {
+        if (previewController != null &&
+            previewController.IsOpened)
+        {
+            ClosePreview();
+            return;
+        }
+
         if (sceneController != null)
             sceneController.OpenMainScene();
     }
 
+    // Подписка на события импорта.
     private void SubscribeToImportEvents()
     {
         if (ModelImportManager.Instance != null)
@@ -49,86 +136,79 @@ public class GalleryController : MonoBehaviour
             ModelImportManager.Instance.ModelAdded += OnModelAdded;
         }
     }
+
     private void UnsubscribeFromImportEvents()
     {
-        if (ModelImportManager.Instance != null)        
-            ModelImportManager.Instance.ModelAdded -= OnModelAdded;        
+        if (ModelImportManager.Instance != null)
+        {
+            ModelImportManager.Instance.ModelAdded -= OnModelAdded;
+        }
     }
-    private void Initialize()
-    {
-        if (galleryUI == null)
-        {
-            Debug.LogError("GalleryController: GalleryUI не назначен.");
-            return;
-        }
-        if (cardsContainer == null)
-        {
-            Debug.LogError("GalleryController: Cards Container не назначен.");
-            return;
-        }
-        if (modelCardPrefab == null)
-        {
-            Debug.LogError("GalleryController: Model Card Prefab не назначен.");
-            return;
-        }
 
-        galleryUI.setEnabledButPlay(false);
-        galleryUI.setEnabledButTrash(false);
-    }
-    // Загрузка всех моделей из базы данных.
+    // Загрузка всех сохранённых моделей.
     private void LoadAllModels()
     {
         if (ModelStorageManager.Instance == null)
         {
-            Debug.LogError("GalleryController: ModelStorageManager не найден.");
+            Debug.LogError(
+                "GalleryController: ModelStorageManager не найден."
+            );
 
             return;
         }
 
-        IReadOnlyList<ModelData> models = ModelStorageManager.Instance.Models;
+        IReadOnlyList<ModelData> models =
+            ModelStorageManager.Instance.Models;
 
-        foreach (ModelData model in models)        
+        foreach (ModelData model in models)
+        {
             CreateModelCard(model);
-        
-        Debug.Log($"Gallery: загружено карточек: {modelCards.Count}");
+        }
+
+        Debug.Log(
+            $"Gallery: загружено карточек: {modelCards.Count}"
+        );
     }
-    // Вызывается только после импорта новой модели.
+
+    // Обработка импорта новой модели.
     private void OnModelAdded(ModelData modelData)
     {
-        if (modelData == null)                    
+        if (modelData == null)
             return;
-        
+
         CreateModelCard(modelData);
     }
-    // Создание одной карточки.
+
+    // Создание карточки модели.
     private void CreateModelCard(ModelData modelData)
     {
-        if (modelData == null || string.IsNullOrEmpty(modelData.id))
+        if (modelData == null ||
+            string.IsNullOrEmpty(modelData.id))
             return;
+
         if (modelCards.ContainsKey(modelData.id))
             return;
+
         if (cardsContainer == null || modelCardPrefab == null)
             return;
 
-        GameObject card = Instantiate(modelCardPrefab, cardsContainer);
+        GameObject card = Instantiate(
+            modelCardPrefab,
+            cardsContainer
+        );
 
         card.name = "Model_" + modelData.id;
-        
+
         Transform nameTransform = card.transform.Find("Name");
         Transform imageTransform = card.transform.Find("Image");
 
-        if (nameTransform == null)
+        if (nameTransform == null || imageTransform == null)
         {
-            Debug.LogError("Model prefab: не найден объект Name.");
-            Destroy(card);
+            Debug.LogError(
+                "Model prefab: не найдены Name или Image."
+            );
 
-            return;
-        }
-        if (imageTransform == null)
-        {
-            Debug.LogError("Model prefab: не найден объект Image.");
             Destroy(card);
-
             return;
         }
 
@@ -137,47 +217,109 @@ public class GalleryController : MonoBehaviour
 
         if (nameText == null || previewImage == null)
         {
-            Debug.LogError("Model prefab: отсутствует Text или Image.");
+            Debug.LogError(
+                "Model prefab: отсутствует Text или Image."
+            );
 
             Destroy(card);
             return;
         }
-        
+
         nameText.text = modelData.modelName;
-        // Загружаем существующее превью, если оно есть.
+
         LoadPreview(modelData, previewImage);
+
+        // Регистрируем карточку в контроллере предпросмотра.
+        RectTransform cardRect = card.GetComponent<RectTransform>();
+
+        if (previewController != null && cardRect != null)
+        {
+            int index = previewController.RegisterItem(cardRect);
+
+            // Назначаем обработчик нажатия.
+            Button cardButton = card.GetComponent<Button>();
+
+            if (cardButton == null)
+            {
+                cardButton = card.GetComponentInChildren<Button>();
+            }
+
+            if (cardButton != null)
+            {
+                cardButton.onClick.AddListener(() =>
+                {
+                    OpenPreview(index);
+                });
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"У карточки {modelData.modelName} нет Button."
+                );
+            }
+        }
+
         modelCards.Add(modelData.id, card);
     }
-    // Загрузка изображения из хранилища.
-    private void LoadPreview(ModelData modelData, Image targetImage)
+
+    // Открытие выбранной модели.
+    private void OpenPreview(int index)
+    {
+        if (previewController == null)
+            return;
+
+        previewController.Open(index);
+
+        if (previewController.IsOpened)
+        {
+            galleryUI.SetPreviewMode(true);
+        }
+    }
+
+    // Загрузка изображения превью.
+    private void LoadPreview(
+        ModelData modelData,
+        Image targetImage)
     {
         if (string.IsNullOrEmpty(modelData.previewPath))
             return;
+
         if (ModelStorageManager.Instance == null)
             return;
 
-        string previewPath = ModelStorageManager.Instance.GetPreviewAbsolutePath(modelData);
+        string previewPath =
+            ModelStorageManager.Instance.GetPreviewAbsolutePath(modelData);
 
-        if (string.IsNullOrEmpty(previewPath) || !File.Exists(previewPath))        
-            return;        
+        if (string.IsNullOrEmpty(previewPath) ||
+            !File.Exists(previewPath))
+            return;
 
         byte[] imageBytes = File.ReadAllBytes(previewPath);
+
         Texture2D texture = new Texture2D(2, 2);
 
         if (!texture.LoadImage(imageBytes))
         {
             Destroy(texture);
-            Debug.LogWarning($"Не удалось загрузить превью: {modelData.modelName}");
+
+            Debug.LogWarning(
+                $"Не удалось загрузить превью: {modelData.modelName}"
+            );
 
             return;
         }
 
-        Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+        Sprite sprite = Sprite.Create(
+            texture,
+            new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f)
+        );
 
         targetImage.sprite = sprite;
         targetImage.preserveAspect = true;
     }
-    // Удаление всех карточек перед повторной загрузкой.
+
+    // Удаление всех карточек.
     private void ClearGallery()
     {
         foreach (GameObject card in modelCards.Values)
@@ -187,5 +329,8 @@ public class GalleryController : MonoBehaviour
         }
 
         modelCards.Clear();
-    }    
+
+        if (previewController != null)
+            previewController.ClearItems();
+    }
 }

@@ -314,13 +314,14 @@ GameObject:
   - component: {fileID: 159398170}
   - component: {fileID: 159398172}
   - component: {fileID: 159398171}
+  - component: {fileID: 159398173}
   m_Layer: 5
-  m_Name: ModelViewer
+  m_Name: PreviewArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &159398170
 RectTransform:
   m_ObjectHideFlags: 0
@@ -328,17 +329,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 159398169}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 172240594}
+  m_Father: {fileID: 1414622236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 12.5}
+  m_SizeDelta: {x: 0, y: -515}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &159398171
 MonoBehaviour:
@@ -347,13 +348,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 159398169}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.2784314, b: 0.59607846, a: 0.6117647}
+  m_Color: {r: 0, g: 0.2784314, b: 0.59607846, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -378,6 +379,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 159398169}
   m_CullTransparentMesh: 1
+--- !u!114 &159398173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159398169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61613d589f878ed46a9eb39dba788ad9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GallerySwipeController
+  swipeThreshold: 80
+  verticalTolerance: 1.3
 --- !u!1 &172240593
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,7 +424,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1414622236}
-  - {fileID: 159398170}
   m_Father: {fileID: 686882148}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -592,8 +606,10 @@ Transform:
   m_Children:
   - {fileID: 1629850402}
   - {fileID: 429547840}
-  - {fileID: 256543440}
+  - {fileID: 961512691}
+  - {fileID: 337350892}
   - {fileID: 1378740566}
+  - {fileID: 256543440}
   - {fileID: 1304004072}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -641,6 +657,56 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &337350891
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 337350892}
+  - component: {fileID: 337350893}
+  m_Layer: 0
+  m_Name: GalleryPreviewController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &337350892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337350891}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -9.73958, y: -4.00115, z: 100}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 312423738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &337350893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337350891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e52e26c5abf562499a47e93e9a33fbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GalleryPreviewController
+  scrollRect: {fileID: 59153579}
+  galleryContent: {fileID: 1531227453}
+  previewArea: {fileID: 159398170}
+  animationDuration: 0.3
+  previewPadding: 40
+  swipeResistance: 0.25
 --- !u!1 &357076993
 GameObject:
   m_ObjectHideFlags: 0
@@ -885,9 +951,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71cd756665247d948b8a03da70c509aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GalleryController
-  galleryUI: {fileID: 1803204279}
+  galleryUI: {fileID: 961512690}
   cardsContainer: {fileID: 1531227453}
   modelCardPrefab: {fileID: 3149762747542250198, guid: 4f243b06017745240b10a2ba875d570b, type: 3}
+  previewController: {fileID: 337350893}
+  swipeController: {fileID: 159398173}
   sceneController: {fileID: 256543441}
 --- !u!1 &450535892
 GameObject:
@@ -1532,6 +1600,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 843645806}
   m_CullTransparentMesh: 1
+--- !u!1 &961512689
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 961512691}
+  - component: {fileID: 961512690}
+  m_Layer: 0
+  m_Name: GalleryUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &961512690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961512689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245bb0457619ea4c90ab194d88d079e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GalleryUI
+  butTrash: {fileID: 1656709135}
+  butPlay: {fileID: 1678365438}
+  butImport: {fileID: 450535892}
+  butBack: {fileID: 1433131813}
+--- !u!4 &961512691
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961512689}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 312423738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1028695047
 GameObject:
   m_ObjectHideFlags: 0
@@ -1886,7 +2002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61776040c03b4aa409823f328d48d581, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GalleryGridController
-  grid: {fileID: 0}
+  grid: {fileID: 1531227456}
   sidePadding: 40
   spacing: 40
   minItemWidth: 450
@@ -1959,6 +2075,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 59153578}
+  - {fileID: 159398170}
   m_Father: {fileID: 172240594}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

@@ -20,7 +20,6 @@ public class GalleryGridController : MonoBehaviour
     {
         UpdateGrid();
     }
-
     private void OnRectTransformDimensionsChange()
     {
         UpdateGrid();
@@ -39,38 +38,18 @@ public class GalleryGridController : MonoBehaviour
             return;
 
         // Вычисляем количество колонок
-        int columns = Mathf.Max(
-            1,
-            Mathf.FloorToInt(
-                (availableWidth - sidePadding * 2f + spacing) /
-                (minItemWidth + spacing)
-            )
-        );
-
+        int columns = Mathf.Max(1, Mathf.FloorToInt((availableWidth - sidePadding * 2f + spacing) / (minItemWidth + spacing)));
         // Ограничиваем количество колонок
         columns = Mathf.Min(columns, maxColumns);
-
         // Вычисляем ширину карточки
-        float itemWidth =
-            (availableWidth
-            - sidePadding * 2f
-            - spacing * (columns - 1))
-            / columns;
+        float itemWidth = (availableWidth - sidePadding * 2f - spacing * (columns - 1)) / columns;
 
         // Настраиваем Grid
         grid.padding.left = Mathf.RoundToInt(sidePadding);
         grid.padding.right = Mathf.RoundToInt(sidePadding);
-
         grid.spacing = new Vector2(spacing, spacing);
-
-        grid.constraint =
-            GridLayoutGroup.Constraint.FixedColumnCount;
-
+        grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         grid.constraintCount = columns;
-
-        grid.cellSize = new Vector2(
-            itemWidth,
-            itemWidth * itemHeightMultiplier
-        );
+        grid.cellSize = new Vector2(itemWidth, itemWidth * itemHeightMultiplier);
     }
 }

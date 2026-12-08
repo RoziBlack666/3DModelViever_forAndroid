@@ -1,55 +1,70 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class GallerySwipeController : MonoBehaviour,
-    IBeginDragHandler,
-    IEndDragHandler
+public class GallerySwipeController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    [Header("Swipe")]
-    [SerializeField] private float swipeThreshold = 100f;
+    [Header("Swipe Settings")]
+    [SerializeField] private float swipeThreshold = 80f;
+    [SerializeField] private float verticalTolerance = 1.3f;
 
     private Vector2 startPosition;
+
+    private bool isDragging;
 
     private GalleryPreviewController previewController;
 
     public void Initialize(GalleryPreviewController controller)
     {
         previewController = controller;
+
+        Debug.Log(
+            "GallerySwipeController: PreviewController assigned."
+        );
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (previewController == null)
-            return;
+        isDragging = false;
 
-        if (!previewController.IsOpened)
+        if (previewController == null ||
+            !previewController.IsOpened)
             return;
 
         startPosition = eventData.position;
+
+        previewController.BeginSwipe(startPosition);
+
+        isDragging = true;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if (!isDragging || previewController == null)
+            return;
+
+        previewController.UpdateSwipe(eventData.position);
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (previewController == null)
+        if (!isDragging)
             return;
 
-        if (!previewController.IsOpened)
+        isDragging = false;
+
+        if (previewController == null)
             return;
 
         Vector2 delta = eventData.position - startPosition;
 
-        if (Mathf.Abs(delta.x) < swipeThreshold)
-            return;
+        bool horizontalSwipe =
+            Mathf.Abs(delta.x) >= swipeThreshold &&
+            Mathf.Abs(delta.x) >=
+            Mathf.Abs(delta.y) * verticalTolerance;
 
-        // Свайп влево → следующая модель
-        if (delta.x < 0)
-        {
-            previewController.ShowNext();
-        }
-        // Свайп вправо → предыдущая модель
-        else
-        {
-            previewController.ShowPrevious();
-        }
+        previewController.EndSwipe(
+            delta,
+            horizontalSwipe
+        );
     }
 }

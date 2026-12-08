@@ -1,33 +1,33 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 
 [Serializable]
 public class ModelData
 {
-    public string id;     
+    public string id;
     public string modelName;
     public string fileName;
-    
-    /// Расширение файла.
     public string fileExtension;
-  
-    /// Путь к сохранённому файлу модели    
+
+    // Все пути в базе относительны Application.persistentDataPath.
     public string filePath;
-   
-    /// Путь к preview-картинке модели.
     public string previewPath;
 
-    public ModelData()
-    {
-    }
+    // Относительные пути зависимых файлов (материалы, текстуры, буферы и т.д.).
+    public List<string> dependencyPaths = new List<string>();
 
+    public ModelData() { }
+
+    // Оставлен для совместимости с ранее созданным кодом.
     public ModelData(string path)
     {
-        id = Guid.NewGuid().ToString();
-
-        fileName = System.IO.Path.GetFileName(path);
-        modelName = System.IO.Path.GetFileNameWithoutExtension(path);
-        fileExtension = System.IO.Path.GetExtension(path).ToLowerInvariant();
+        id = Guid.NewGuid().ToString("N");
+        fileName = Path.GetFileName(path);
+        modelName = Path.GetFileNameWithoutExtension(path);
+        fileExtension = Path.GetExtension(path).ToLowerInvariant();
         filePath = path;
         previewPath = string.Empty;
+        dependencyPaths = new List<string>();
     }
 }

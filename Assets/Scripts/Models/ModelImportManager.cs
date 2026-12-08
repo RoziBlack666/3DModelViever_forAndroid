@@ -10,9 +10,15 @@ public class ModelImportManager : MonoBehaviour
     private readonly List<IModelImporter> importers = new List<IModelImporter>();
 
     /// Вызывается после успешного импорта модели.
-    public event Action<GameObject, ModelData> ModelImported;    
+    public event Action<GameObject, ModelData> ModelImported;
     /// Вызывается при ошибке импорта.
     public event Action<string> ImportFailed;
+
+
+    // Модель добавлена в хранилище и готова к отображению в Gallery.
+    public event Action<ModelData> ModelAdded;
+    // Модель действительно загружена в Viewer.
+    public event Action<GameObject, ModelData> ModelLoaded;
 
     private void Awake()
     {
@@ -41,92 +47,150 @@ public class ModelImportManager : MonoBehaviour
          * importers.Add(new FBXImporter());
          * importers.Add(new GltfImporter());
          */
+        importers.Clear();
+        importers.Add(new OBJImporter());
     }
 
-    /// Запускает выбор модели.
+    /// Запускает выбор модели.    
     public void StartImport()
     {
-        string filePath = FilePickerService.PickModelFile();
-
-        if (string.IsNullOrEmpty(filePath))
+        FilePickerService.PickModelFile(filePath =>
         {
-            Debug.Log("Импорт отменён.");
+            if (string.IsNullOrEmpty(filePath))
+            {
+                Debug.Log("Импорт отменён.");
+                return;
+            }
 
-            return;
-        }
-
-        ImportModel(filePath);
+            ImportModel(filePath);
+        });
     }
-    
+
+
     /// Начинает импорт указанного файла.
+    //public void ImportModel(string filePath)
+    //{
+    //    if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
+    //    {
+    //        HandleImportError("Файл модели не найден.");
+    //        return;
+    //    }
+
+    //    string extension = Path.GetExtension(filePath).ToLowerInvariant();
+
+    //    if (!FilePickerService.IsSupportedFile(filePath))
+    //    {
+    //        HandleImportError($"Формат {extension} не поддерживается.");
+    //        return;
+    //    }
+
+    //    if (ModelStorageManager.Instance == null)
+    //    {
+    //        HandleImportError("ModelStorageManager не найден.");
+    //        return;
+    //    }
+
+    //    // Только сохраняем модель и её зависимости.
+    //    ModelData modelData =
+    //        ModelStorageManager.Instance.SaveModel(filePath);
+
+    //    if (modelData == null)
+    //    {
+    //        HandleImportError("Не удалось сохранить модель.");
+    //        return;
+    //    }
+
+    //    Debug.Log($"Модель добавлена в галерею: {modelData.modelName}");
+
+    //    // Уведомляем GalleryController.
+    //    ModelAdded?.Invoke(modelData);
+    //}
+
     public void ImportModel(string filePath)
     {
         if (string.IsNullOrEmpty(filePath))
         {
             HandleImportError("Путь к файлу пуст.");
-
             return;
         }
 
         if (!File.Exists(filePath))
         {
             HandleImportError($"Файл не найден:\n{filePath}");
-
             return;
         }
-
-        string extension = Path.GetExtension(filePath).ToLowerInvariant();
 
         if (!FilePickerService.IsSupportedFile(filePath))
         {
-            HandleImportError($"Формат {extension} не поддерживается.");
-
+            HandleImportError($"Формат {Path.GetExtension(filePath)} не поддерживается.");
             return;
         }
-
-        Debug.Log($"Начинаем импорт: {filePath}");
-
-        /*
-         * На этом этапе сохраняем исходный файл
-         * в Application.persistentDataPath.
-         */
 
         if (ModelStorageManager.Instance == null)
         {
             HandleImportError("ModelStorageManager не найден.");
-
             return;
         }
 
+        // Сохраняем модель и её зависимости.
         ModelData modelData = ModelStorageManager.Instance.SaveModel(filePath);
 
         if (modelData == null)
         {
             HandleImportError("Не удалось сохранить модель.");
-
             return;
         }
 
-        /*
-         * Ищем подходящий импортёр.
-         */
+        // Уведомляем GalleryController о новой модели.
+        ModelAdded?.Invoke(modelData);
+
+        Debug.Log($"Модель добавлена в галерею: {modelData.modelName}");
+    }
+
+
+    public async void LoadModelForViewer(ModelData modelData)
+    {
+        if (modelData == null)
+        {
+            HandleImportError("Модель не выбрана.");
+            return;
+        }
+
+        string extension = modelData.fileExtension;
 
         IModelImporter importer = FindImporter(extension);
 
         if (importer == null)
         {
-            HandleImportError($"Импортёр для {extension} " + $"ещё не подключён.\n\n" + $"Файл сохранён в:\n" + $"{modelData.filePath}");
-
+            HandleImportError(
+                $"Импортёр для {extension} не найден.");
             return;
         }
 
-        /*
-         * Реальный импорт GameObject
-         * будет выполняться здесь.
-         */
+        try
+        {
+            string path =
+                ModelStorageManager.Instance.GetModelAbsolutePath(modelData);
 
-        ImportWithImporter(importer, modelData);
+            GameObject model = await importer.ImportAsync(path);
+
+            if (model == null)
+            {
+                HandleImportError("Не удалось загрузить модель.");
+                return;
+            }
+
+            model.name = modelData.modelName;
+
+            ModelLoaded?.Invoke(model, modelData);
+        }
+        catch (Exception exception)
+        {
+            HandleImportError(
+                "Ошибка загрузки модели: " + exception.Message);
+        }
     }
+
 
     /// Ищет импортёр по расширению.
     private IModelImporter FindImporter(string extension)
@@ -147,7 +211,8 @@ public class ModelImportManager : MonoBehaviour
     {
         try
         {
-            GameObject model = await importer.ImportAsync(modelData.filePath);
+            string absoluteModelPath = ModelStorageManager.Instance.GetModelAbsolutePath(modelData);
+            GameObject model = await importer.ImportAsync(absoluteModelPath);
 
             if (model == null)
             {

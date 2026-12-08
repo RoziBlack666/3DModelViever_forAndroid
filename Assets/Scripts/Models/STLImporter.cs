@@ -1,7 +1,15 @@
-//using UnityEngine;
-//using System.Collections.Generic;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using UnityEngine;
 
-//public class STLImporter : IModelImporter
-//{
-    
-//}
+public class STLImporter : IModelImporter
+{
+    public bool CanImport(string extension)
+    {
+        return false;
+    }
+    public Task<GameObject> ImportAsync(string filePath)
+    {
+        return null;
+    }
+}

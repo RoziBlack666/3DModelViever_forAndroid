@@ -21,19 +21,15 @@ public static class FilePickerService
                 callback?.Invoke(null);
                 return;
             }
-
             if (!IsSupportedFile(path))
             {
-                UnityEngine.Debug.LogError(
-                    "Неподдерживаемый формат модели: " +
-                    Path.GetExtension(path));
-
+                UnityEngine.Debug.LogError("Неподдерживаемый формат модели: " + Path.GetExtension(path));
                 callback?.Invoke(null);
+
                 return;
             }
 
             callback?.Invoke(path);
-
         });
     }
 
@@ -42,11 +38,8 @@ public static class FilePickerService
         if (string.IsNullOrEmpty(path))
             return false;
 
-        string extension = Path.GetExtension(path)
-            .ToLowerInvariant();
+        string extension = Path.GetExtension(path).ToLowerInvariant();
 
-        return Array.Exists(
-            SupportedExtensions,
-            item => item == extension);
+        return Array.Exists(SupportedExtensions, item => item == extension);
     }
 }

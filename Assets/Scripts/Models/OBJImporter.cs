@@ -6,10 +6,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>
-/// Импорт моделей формата OBJ.
-/// Создаёт Unity GameObject на основе геометрии OBJ.
-/// </summary>
+// Импорт моделей формата OBJ. Создаёт Unity GameObject на основе геометрии OBJ.
 public class OBJImporter : IModelImporter
 {
     private class FaceVertex
@@ -34,11 +31,8 @@ public class OBJImporter : IModelImporter
 
         public bool Equals(VertexKey other)
         {
-            return vertex == other.vertex &&
-                   uv == other.uv &&
-                   normal == other.normal;
+            return vertex == other.vertex && uv == other.uv && normal == other.normal;
         }
-
         public override bool Equals(object obj)
         {
             return obj is VertexKey other && Equals(other);
@@ -56,34 +50,24 @@ public class OBJImporter : IModelImporter
         }
     }
 
-    /// <summary>
-    /// Проверяет расширение файла.
-    /// </summary>
+    // Проверяет расширение файла.
     public bool CanImport(string extension)
     {
-        return !string.IsNullOrEmpty(extension) &&
-               extension.Equals(
-                   ".obj",
-                   StringComparison.OrdinalIgnoreCase);
+        return !string.IsNullOrEmpty(extension) && extension.Equals(".obj", StringComparison.OrdinalIgnoreCase);
     }
 
-    /// <summary>
-    /// Загружает OBJ и создаёт GameObject.
-    /// </summary>
+    // Загружает OBJ и создаёт GameObject.
     public Task<GameObject> ImportAsync(string filePath)
     {
         if (string.IsNullOrEmpty(filePath))
             throw new ArgumentException("Путь к OBJ-файлу пуст.");
-
         if (!File.Exists(filePath))
-            throw new FileNotFoundException(
-                "OBJ-файл не найден.", filePath);
+            throw new FileNotFoundException("OBJ-файл не найден.", filePath);
 
         GameObject model = ImportOBJ(filePath);
 
         return Task.FromResult(model);
-    }
-
+    }    
     private GameObject ImportOBJ(string filePath)
     {
         List<Vector3> sourceVertices = new List<Vector3>();
@@ -95,24 +79,19 @@ public class OBJImporter : IModelImporter
         List<Vector2> uvs = new List<Vector2>();
         List<int> triangles = new List<int>();
 
-        Dictionary<VertexKey, int> vertexMap =
-            new Dictionary<VertexKey, int>();
+        Dictionary<VertexKey, int> vertexMap = new Dictionary<VertexKey, int>();
 
         bool missingNormals = false;
-
         string[] lines = File.ReadAllLines(filePath);
 
         foreach (string originalLine in lines)
         {
             string line = originalLine.Trim();
 
-            if (string.IsNullOrEmpty(line) ||
-                line.StartsWith("#"))
+            if (string.IsNullOrEmpty(line) || line.StartsWith("#"))
                 continue;
 
-            string[] parts = line.Split(
-                (char[])null,
-                StringSplitOptions.RemoveEmptyEntries);
+            string[] parts = line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
 
             if (parts.Length == 0)
                 continue;
@@ -121,56 +100,32 @@ public class OBJImporter : IModelImporter
             {
                 // Координаты вершин
                 case "v":
-                    if (parts.Length >= 4)
-                    {
-                        sourceVertices.Add(new Vector3(
-                            ParseFloat(parts[1]),
-                            ParseFloat(parts[2]),
-                            ParseFloat(parts[3])
-                        ));
-                    }
+                    if (parts.Length >= 4)                    
+                        sourceVertices.Add(new Vector3(ParseFloat(parts[1]), ParseFloat(parts[2]), ParseFloat(parts[3])));
+                    
                     break;
-
                 // Нормали
                 case "vn":
-                    if (parts.Length >= 4)
-                    {
-                        sourceNormals.Add(new Vector3(
-                            ParseFloat(parts[1]),
-                            ParseFloat(parts[2]),
-                            ParseFloat(parts[3])
-                        ).normalized);
-                    }
+                    if (parts.Length >= 4)                  
+                        sourceNormals.Add(new Vector3(ParseFloat(parts[1]), ParseFloat(parts[2]), ParseFloat(parts[3])).normalized);
+                    
                     break;
-
                 // Текстурные координаты
                 case "vt":
-                    if (parts.Length >= 3)
-                    {
-                        sourceUVs.Add(new Vector2(
-                            ParseFloat(parts[1]),
-                            ParseFloat(parts[2])
-                        ));
-                    }
+                    if (parts.Length >= 3)                    
+                        sourceUVs.Add(new Vector2(ParseFloat(parts[1]), ParseFloat(parts[2])));
+                    
                     break;
-
                 // Грани
                 case "f":
                     if (parts.Length < 4)
                         continue;
 
-                    List<FaceVertex> face =
-                        new List<FaceVertex>();
+                    List<FaceVertex> face = new List<FaceVertex>();
 
                     for (int i = 1; i < parts.Length; i++)
                     {
-                        FaceVertex faceVertex =
-                            ParseFaceVertex(
-                                parts[i],
-                                sourceVertices.Count,
-                                sourceUVs.Count,
-                                sourceNormals.Count
-                            );
+                        FaceVertex faceVertex = ParseFaceVertex(parts[i], sourceVertices.Count, sourceUVs.Count, sourceNormals.Count);
 
                         face.Add(faceVertex);
                     }
@@ -182,28 +137,14 @@ public class OBJImporter : IModelImporter
                     // Триангуляция многоугольника
                     for (int i = 1; i < face.Count - 1; i++)
                     {
-                        AddTriangle(
-                            face[0],
-                            face[i],
-                            face[i + 1],
-                            sourceVertices,
-                            sourceNormals,
-                            sourceUVs,
-                            vertices,
-                            normals,
-                            uvs,
-                            triangles,
-                            vertexMap,
-                            ref missingNormals
-                        );
+                        AddTriangle(face[0], face[i], face[i + 1], sourceVertices, sourceNormals, sourceUVs, vertices, normals, uvs, triangles, vertexMap, ref missingNormals);
                     }
                     break;
             }
         }
 
         if (vertices.Count == 0 || triangles.Count == 0)
-            throw new Exception(
-                "OBJ-файл не содержит корректной геометрии.");
+            throw new Exception("OBJ-файл не содержит корректной геометрии.");
 
         Mesh mesh = new Mesh();
 
@@ -223,102 +164,56 @@ public class OBJImporter : IModelImporter
 
         mesh.RecalculateBounds();
 
-        GameObject model = new GameObject(
-            Path.GetFileNameWithoutExtension(filePath));
-
-        MeshFilter meshFilter =
-            model.AddComponent<MeshFilter>();
-
-        MeshRenderer meshRenderer =
-            model.AddComponent<MeshRenderer>();
+        GameObject model = new GameObject(Path.GetFileNameWithoutExtension(filePath));
+        MeshFilter meshFilter = model.AddComponent<MeshFilter>();
+        MeshRenderer meshRenderer = model.AddComponent<MeshRenderer>();
 
         meshFilter.sharedMesh = mesh;
-
         meshRenderer.sharedMaterial = CreateDefaultMaterial();
 
-        Debug.Log(
-            $"OBJ импортирован: {model.name}. " +
-            $"Вершин: {vertices.Count}, " +
-            $"Треугольников: {triangles.Count / 3}");
+        Debug.Log($"OBJ импортирован: {model.name}. " + $"Вершин: {vertices.Count}, " + $"Треугольников: {triangles.Count / 3}");
 
         return model;
     }
 
-    /// <summary>
-    /// Разбирает одну вершину грани OBJ.
-    /// Поддерживает v, v/vt, v//vn и v/vt/vn.
-    /// </summary>
-    private FaceVertex ParseFaceVertex(
-        string token,
-        int vertexCount,
-        int uvCount,
-        int normalCount)
+    // Разбирает одну вершину грани OBJ. Поддерживает v, v/vt, v//vn и v/vt/vn.   
+    private FaceVertex ParseFaceVertex(string token, int vertexCount, int uvCount, int normalCount)
     {
         string[] indices = token.Split('/');
 
-        if (indices.Length == 0 ||
-            string.IsNullOrEmpty(indices[0]))
+        if (indices.Length == 0 || string.IsNullOrEmpty(indices[0]))
             throw new FormatException("Некорректная вершина OBJ: " + token);
 
         FaceVertex result = new FaceVertex();
 
-        result.vertexIndex = ParseIndex(
-            indices[0], vertexCount);
+        result.vertexIndex = ParseIndex(indices[0], vertexCount);
 
-        if (indices.Length > 1 &&
-            !string.IsNullOrEmpty(indices[1]))
-        {
-            result.uvIndex = ParseIndex(
-                indices[1], uvCount);
-        }
-
-        if (indices.Length > 2 &&
-            !string.IsNullOrEmpty(indices[2]))
-        {
-            result.normalIndex = ParseIndex(
-                indices[2], normalCount);
-        }
+        if (indices.Length > 1 && !string.IsNullOrEmpty(indices[1]))        
+            result.uvIndex = ParseIndex(indices[1], uvCount);       
+        if (indices.Length > 2 && !string.IsNullOrEmpty(indices[2]))        
+            result.normalIndex = ParseIndex(indices[2], normalCount);        
 
         return result;
     }
 
-    /// <summary>
-    /// Преобразует индекс OBJ в индекс списка C#.
-    /// Отрицательные индексы отсчитываются с конца.
-    /// </summary>
+    // Преобразует индекс OBJ в индекс списка C#. Отрицательные индексы отсчитываются с конца.    
     private int ParseIndex(string value, int count)
     {
-        int index = int.Parse(
-            value,
-            CultureInfo.InvariantCulture);
+        int index = int.Parse(value, CultureInfo.InvariantCulture);
 
         index = index > 0 ? index - 1 : count + index;
 
         if (index < 0 || index >= count)
-            throw new FormatException(
-                "Индекс OBJ выходит за пределы списка.");
+            throw new FormatException("Индекс OBJ выходит за пределы списка.");
 
         return index;
     }
 
-    /// <summary>
-    /// Добавляет вершину в Unity Mesh с учётом UV и нормалей.
-    /// </summary>
-    private int GetVertexIndex(
-        FaceVertex faceVertex,
-        List<Vector3> sourceVertices,
-        List<Vector3> sourceNormals,
-        List<Vector2> sourceUVs,
-        List<Vector3> vertices,
-        List<Vector3> normals,
-        List<Vector2> uvs,
-        Dictionary<VertexKey, int> vertexMap,
-        ref bool missingNormals)
+    // Добавляет вершину в Unity Mesh с учётом UV и нормалей.   
+    private int GetVertexIndex(FaceVertex faceVertex, List<Vector3> sourceVertices, List<Vector3> sourceNormals, List<Vector2> sourceUVs, List<Vector3> vertices,
+        List<Vector3> normals, List<Vector2> uvs, Dictionary<VertexKey, int> vertexMap, ref bool missingNormals)
     {
-        VertexKey key = new VertexKey(
-            faceVertex.vertexIndex,
-            faceVertex.uvIndex,
-            faceVertex.normalIndex);
+        VertexKey key = new VertexKey(faceVertex.vertexIndex, faceVertex.uvIndex, faceVertex.normalIndex);
 
         if (vertexMap.TryGetValue(key, out int existingIndex))
             return existingIndex;
@@ -331,11 +226,8 @@ public class OBJImporter : IModelImporter
             uvs.Add(sourceUVs[faceVertex.uvIndex]);
         else
             uvs.Add(Vector2.zero);
-
-        if (faceVertex.normalIndex >= 0)
-        {
-            normals.Add(sourceNormals[faceVertex.normalIndex]);
-        }
+        if (faceVertex.normalIndex >= 0)        
+            normals.Add(sourceNormals[faceVertex.normalIndex]);        
         else
         {
             normals.Add(Vector3.zero);
@@ -347,46 +239,20 @@ public class OBJImporter : IModelImporter
         return newIndex;
     }
 
-    /// <summary>
-    /// Добавляет треугольник в результирующую сетку.
-    /// </summary>
-    private void AddTriangle(
-        FaceVertex a,
-        FaceVertex b,
-        FaceVertex c,
-        List<Vector3> sourceVertices,
-        List<Vector3> sourceNormals,
-        List<Vector2> sourceUVs,
-        List<Vector3> vertices,
-        List<Vector3> normals,
-        List<Vector2> uvs,
-        List<int> triangles,
-        Dictionary<VertexKey, int> vertexMap,
-        ref bool missingNormals)
+    // Добавляет треугольник в результирующую сетку.
+    private void AddTriangle(FaceVertex a, FaceVertex b, FaceVertex c, List<Vector3> sourceVertices, List<Vector3> sourceNormals, List<Vector2> sourceUVs, List<Vector3> vertices,
+        List<Vector3> normals, List<Vector2> uvs, List<int> triangles, Dictionary<VertexKey, int> vertexMap, ref bool missingNormals)
     {
-        int indexA = GetVertexIndex(
-            a, sourceVertices, sourceNormals, sourceUVs,
-            vertices, normals, uvs, vertexMap,
-            ref missingNormals);
-
-        int indexB = GetVertexIndex(
-            b, sourceVertices, sourceNormals, sourceUVs,
-            vertices, normals, uvs, vertexMap,
-            ref missingNormals);
-
-        int indexC = GetVertexIndex(
-            c, sourceVertices, sourceNormals, sourceUVs,
-            vertices, normals, uvs, vertexMap,
-            ref missingNormals);
+        int indexA = GetVertexIndex(a, sourceVertices, sourceNormals, sourceUVs, vertices, normals, uvs, vertexMap, ref missingNormals);
+        int indexB = GetVertexIndex(b, sourceVertices, sourceNormals, sourceUVs, vertices, normals, uvs, vertexMap, ref missingNormals);
+        int indexC = GetVertexIndex(c, sourceVertices, sourceNormals, sourceUVs, vertices, normals, uvs, vertexMap, ref missingNormals);
 
         triangles.Add(indexA);
         triangles.Add(indexB);
         triangles.Add(indexC);
     }
 
-    /// <summary>
-    /// Создаёт материал по умолчанию.
-    /// </summary>
+    // Создаёт материал по умолчанию.
     private Material CreateDefaultMaterial()
     {
         Shader shader = Shader.Find("Universal Render Pipeline/Lit");
@@ -408,8 +274,6 @@ public class OBJImporter : IModelImporter
 
     private float ParseFloat(string value)
     {
-        return float.Parse(
-            value,
-            CultureInfo.InvariantCulture);
+        return float.Parse(value, CultureInfo.InvariantCulture);
     }
 }

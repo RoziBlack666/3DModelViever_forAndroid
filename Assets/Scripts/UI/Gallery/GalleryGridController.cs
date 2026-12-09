@@ -31,7 +31,6 @@ public class GalleryGridController : MonoBehaviour
             return;
 
         RectTransform rect = grid.GetComponent<RectTransform>();
-
         float availableWidth = rect.rect.width;
 
         if (availableWidth <= 0)

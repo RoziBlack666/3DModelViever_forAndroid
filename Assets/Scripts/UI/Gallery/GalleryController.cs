@@ -20,6 +20,11 @@ public class GalleryController : MonoBehaviour
     [Header("Scene")]
     [SerializeField] private SceneController sceneController;
 
+    [Header("Deletion")]
+    [SerializeField] private CardShatterEffect shatterEffect;
+
+    private bool isDeleting;
+
 
     // ID модели -> карточка.
     private readonly Dictionary<string, GameObject> modelCards = new Dictionary<string, GameObject>();
@@ -54,19 +59,15 @@ public class GalleryController : MonoBehaviour
     {
         if (galleryUI == null || cardsContainer == null || modelCardPrefab == null || previewController == null)
         {
-            Debug.LogError(
-                "GalleryController: Не назначены необходимые компоненты."
-            );
+            Debug.LogError("GalleryController: Не назначены необходимые компоненты.");
 
             return;
         }
-
         if (previewController == null)
         {
             Debug.LogError("GalleryController: PreviewController не назначен!");
             return;
         }
-
         if (swipeController == null)
         {
             Debug.LogError("GalleryController: SwipeController не назначен!");
@@ -98,7 +99,7 @@ public class GalleryController : MonoBehaviour
         }
         else
         {
-            onClickButBack();
+            OnClickButBack();
         }
     }
 
@@ -114,7 +115,7 @@ public class GalleryController : MonoBehaviour
     }
 
     // Переход в главное меню.
-    public void onClickButBack()
+    public void OnClickButBack()
     {
         if (previewController != null &&
             previewController.IsOpened)
@@ -126,6 +127,99 @@ public class GalleryController : MonoBehaviour
         if (sceneController != null)
             sceneController.OpenMainScene();
     }
+    // Обработка нажатия кнопки удаления.
+
+    /// <summary>
+    /// Обработка нажатия кнопки удаления.
+    /// </summary>
+    public void OnClickButTrash()
+    {
+        if (isDeleting)
+            return;
+
+        if (previewController == null || !previewController.IsOpened)
+        {
+            Debug.LogWarning("Сначала необходимо открыть модель.");
+            return;
+        }
+
+        RectTransform currentCard = previewController.GetCurrentItem();
+
+        if (currentCard == null)
+            return;
+
+        // Получаем ID из имени карточки: Model_ID.
+        const string prefix = "Model_";
+
+        if (!currentCard.gameObject.name.StartsWith(prefix))
+        {
+            Debug.LogError("Не удалось определить ID модели.");
+            return;
+        }
+
+        string modelId = currentCard.gameObject.name.Substring(prefix.Length);
+
+        isDeleting = true;
+
+        // Если эффект не назначен, удаляем без анимации.
+        if (shatterEffect == null)
+        {
+            FinishDeletion(modelId);
+            return;
+        }
+
+        // Сначала анимация, затем удаление из хранилища.
+        shatterEffect.Play(currentCard, () =>
+        {
+            FinishDeletion(modelId);
+        });
+    }
+
+    /// <summary>
+    /// Завершение удаления модели после анимации.
+    /// </summary>
+    private void FinishDeletion(string modelId)
+    {
+        if (ModelStorageManager.Instance == null)
+        {
+            Debug.LogError("ModelStorageManager не найден.");
+            isDeleting = false;
+            return;
+        }
+
+        bool deleted = ModelStorageManager.Instance.DeleteModel(modelId);
+
+        if (!deleted)
+        {
+            Debug.LogError("Не удалось удалить модель: " + modelId);
+
+            // Возвращаем карточку, если удаление не удалось.
+            RectTransform currentCard = previewController.GetCurrentItem();
+
+            if (currentCard != null)
+                currentCard.gameObject.SetActive(true);
+
+            isDeleting = false;
+            return;
+        }
+
+        // Удаляем карточку из словаря.
+        if (modelCards.TryGetValue(modelId, out GameObject card))
+            modelCards.Remove(modelId);
+
+        // Удаляем её из списка предпросмотра и выбираем следующую.
+        bool hasRemainingModels =
+            previewController.RemoveCurrentItemAfterDeletion();
+
+        galleryUI.SetPreviewMode(hasRemainingModels);
+
+        Debug.Log("Модель успешно удалена: " + modelId);
+
+        isDeleting = false;
+    }
+
+
+
 
     // Подписка на события импорта.
     private void SubscribeToImportEvents()
@@ -277,43 +371,30 @@ public class GalleryController : MonoBehaviour
     }
 
     // Загрузка изображения превью.
-    private void LoadPreview(
-        ModelData modelData,
-        Image targetImage)
+    private void LoadPreview(ModelData modelData, Image targetImage)
     {
         if (string.IsNullOrEmpty(modelData.previewPath))
             return;
-
         if (ModelStorageManager.Instance == null)
             return;
 
-        string previewPath =
-            ModelStorageManager.Instance.GetPreviewAbsolutePath(modelData);
+        string previewPath = ModelStorageManager.Instance.GetPreviewAbsolutePath(modelData);
 
-        if (string.IsNullOrEmpty(previewPath) ||
-            !File.Exists(previewPath))
+        if (string.IsNullOrEmpty(previewPath) || !File.Exists(previewPath))
             return;
 
         byte[] imageBytes = File.ReadAllBytes(previewPath);
-
         Texture2D texture = new Texture2D(2, 2);
 
         if (!texture.LoadImage(imageBytes))
         {
             Destroy(texture);
-
-            Debug.LogWarning(
-                $"Не удалось загрузить превью: {modelData.modelName}"
-            );
+            Debug.LogWarning($"Не удалось загрузить превью: {modelData.modelName}");
 
             return;
         }
 
-        Sprite sprite = Sprite.Create(
-            texture,
-            new Rect(0, 0, texture.width, texture.height),
-            new Vector2(0.5f, 0.5f)
-        );
+        Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
 
         targetImage.sprite = sprite;
         targetImage.preserveAspect = true;

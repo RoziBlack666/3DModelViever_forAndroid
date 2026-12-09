@@ -36,6 +36,98 @@ public class GalleryPreviewController : MonoBehaviour
     public bool IsOpened { get; private set; }
     public int CurrentIndex => currentIndex;
 
+    // Получение выбранной карточки.
+    public RectTransform GetCurrentItem()
+    {
+        if (!IsOpened)
+            return null;
+
+        if (currentIndex < 0 || currentIndex >= items.Count)
+            return null;
+
+        return items[currentIndex];
+    }
+
+
+    /// <summary>
+    /// Удаляет текущую карточку и выбирает следующую.
+    /// Возвращает true, если в галерее остались модели.
+    /// </summary>
+    public bool RemoveCurrentItemAfterDeletion()
+    {
+        if (!IsOpened || currentIndex < 0 || currentIndex >= items.Count)
+            return false;
+
+        int deletedIndex = currentIndex;
+
+        RectTransform deletedItem = items[deletedIndex];
+
+        items.RemoveAt(deletedIndex);
+
+        if (deletedItem != null)
+        {
+            originalIndexes.Remove(deletedItem);
+            Destroy(deletedItem.gameObject);
+        }
+
+        // Если моделей больше нет.
+        if (items.Count == 0)
+        {
+            currentIndex = -1;
+            IsOpened = false;
+            isTransitioning = false;
+            isDragging = false;
+
+            if (scrollRect != null)
+                scrollRect.enabled = true;
+
+            if (galleryContent != null)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(galleryContent);
+
+            return false;
+        }
+
+        // После удаления выбираем карточку на освободившемся индексе.
+        // Если удалена последняя карточка — выбираем предыдущую.
+        currentIndex = Mathf.Min(deletedIndex, items.Count - 1);
+
+        for (int i = 0; i < items.Count; i++)
+        {
+            RectTransform item = items[i];
+
+            if (item == null)
+                continue;
+
+            if (i == currentIndex)
+            {
+                item.gameObject.SetActive(true);
+                item.SetParent(previewArea, false);
+
+                item.anchorMin = new Vector2(0.5f, 0.5f);
+                item.anchorMax = new Vector2(0.5f, 0.5f);
+                item.pivot = new Vector2(0.5f, 0.5f);
+
+                item.anchoredPosition = Vector2.zero;
+                item.sizeDelta = GetPreviewSize();
+                item.SetAsLastSibling();
+            }
+            else
+            {
+                RestoreItem(item);
+                item.gameObject.SetActive(false);
+            }
+        }
+
+        IsOpened = true;
+        isTransitioning = false;
+        isDragging = false;
+
+        if (scrollRect != null)
+            scrollRect.enabled = false;
+
+        return true;
+    }
+
 
     private void Awake()
     {

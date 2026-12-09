@@ -119,6 +119,59 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &39174264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 39174265}
+  - component: {fileID: 39174266}
+  m_Layer: 0
+  m_Name: TriangleShatterEffect
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &39174265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39174264}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.53452, y: -6.80621, z: 100}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 312423738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &39174266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39174264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 163c2573a4f7f1245b216399e90cfed8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriangleShatterEffect
+  fragmentCount: 75
+  animationDuration: 0.9
+  explosionForce: 180
+  horizontalRandomness: 100
+  verticalRandomness: 120
+  minRotationSpeed: -360
+  maxRotationSpeed: 360
+  fragmentScale: 1
+  isPlaying: 0
 --- !u!1 &59153577
 GameObject:
   m_ObjectHideFlags: 0
@@ -656,6 +709,7 @@ Transform:
   - {fileID: 1378740566}
   - {fileID: 256543440}
   - {fileID: 1059448334}
+  - {fileID: 39174265}
   - {fileID: 1304004072}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1018,6 +1072,7 @@ MonoBehaviour:
   previewController: {fileID: 337350893}
   swipeController: {fileID: 159398173}
   sceneController: {fileID: 256543441}
+  shatterEffect: {fileID: 584970706}
 --- !u!1 &450535892
 GameObject:
   m_ObjectHideFlags: 0
@@ -1335,6 +1390,71 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeUIElement
   colorType: 1
   isEnabled: 0
+--- !u!1 &584970705
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 584970707}
+  - component: {fileID: 584970709}
+  - component: {fileID: 584970706}
+  m_Layer: 5
+  m_Name: ShatterEffectRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &584970706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584970705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4c7ce5b3b5a3b447897e787f136e597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardShatterEffect
+  effectRoot: {fileID: 584970707}
+  columns: 13
+  rows: 13
+  duration: 0.9
+  minSpeed: 85
+  maxSpeed: 660
+  gravity: 300
+  maxRotationSpeed: 300
+--- !u!224 &584970707
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584970705}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1414622236}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &584970709
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584970705}
+  m_CullTransparentMesh: 1
 --- !u!1 &634172397
 GameObject:
   m_ObjectHideFlags: 0
@@ -2285,6 +2405,7 @@ RectTransform:
   m_Children:
   - {fileID: 59153578}
   - {fileID: 159398170}
+  - {fileID: 584970707}
   m_Father: {fileID: 172240594}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2415,7 +2536,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 429547841}
         m_TargetAssemblyTypeName: GalleryController, Assembly-CSharp
-        m_MethodName: onClickButBack
+        m_MethodName: OnClickButBack
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2690,7 +2811,7 @@ Canvas:
   m_GameObject: {fileID: 1629850401}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 1
+  m_RenderMode: 0
   m_Camera: {fileID: 312423737}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -2790,7 +2911,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 429547841}
         m_TargetAssemblyTypeName: GalleryController, Assembly-CSharp
-        m_MethodName: onClickButTrash
+        m_MethodName: OnClickButTrash
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

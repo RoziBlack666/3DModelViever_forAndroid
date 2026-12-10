@@ -5,16 +5,16 @@ using UnityEngine;
 
 public class ModelImportManager : MonoBehaviour
 {
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void CreateInstanceBeforeSceneLoad()
-    {
-        if (Instance != null)
-            return;
+    //[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    //private static void CreateInstanceBeforeSceneLoad()
+    //{
+    //    if (Instance != null)
+    //        return;
 
-        GameObject managerObject = new GameObject("ModelImportManager");
+    //    GameObject managerObject = new GameObject("ModelImportManager");
 
-        managerObject.AddComponent<ModelImportManager>();
-    }
+    //    managerObject.AddComponent<ModelImportManager>();
+    //}
    
 
     public static ModelImportManager Instance { get; private set; }

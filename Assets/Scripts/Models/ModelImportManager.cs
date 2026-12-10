@@ -5,8 +5,26 @@ using UnityEngine;
 
 public class ModelImportManager : MonoBehaviour
 {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void CreateInstanceBeforeSceneLoad()
+    {
+        if (Instance != null)
+            return;
+
+        GameObject managerObject = new GameObject("ModelImportManager");
+
+        managerObject.AddComponent<ModelImportManager>();
+    }
+   
+
     public static ModelImportManager Instance { get; private set; }
-    private readonly List<IModelImporter> importers = new List<IModelImporter>();
+    private readonly List<IModelImporter> importers = new List<IModelImporter>
+    {
+        new STLImporter(),
+        new OBJImporter(),
+        new FBXImporter(),
+        new GltfImporter()
+    };
 
 
     // Вызывается после успешного импорта модели.
@@ -78,19 +96,30 @@ public class ModelImportManager : MonoBehaviour
             HandleImportError("Модель не выбрана.");
             return;
         }
+        if (ModelStorageManager.Instance == null)
+        {
+            HandleImportError("ModelStorageManager не найден.");
+            return;
+        }
 
-        string extension = modelData.fileExtension;
-        IModelImporter importer = FindImporter(extension);
+        IModelImporter importer = FindImporter(modelData.fileExtension);
 
         if (importer == null)
         {
-            HandleImportError($"Импортёр для {extension} не найден.");
+            HandleImportError($"Импортёр для {modelData.fileExtension} не найден.");
             return;
         }
 
         try
         {
             string path = ModelStorageManager.Instance.GetModelAbsolutePath(modelData);
+
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            {
+                HandleImportError("Файл модели не найден.");
+                return;
+            }
+
             GameObject model = await importer.ImportAsync(path);
 
             if (model == null)
@@ -100,6 +129,7 @@ public class ModelImportManager : MonoBehaviour
             }
 
             model.name = modelData.modelName;
+
             ModelLoaded?.Invoke(model, modelData);
         }
         catch (Exception exception)
@@ -107,6 +137,7 @@ public class ModelImportManager : MonoBehaviour
             HandleImportError("Ошибка загрузки модели: " + exception.Message);
         }
     }
+
 
 
     private void Awake()
@@ -122,6 +153,13 @@ public class ModelImportManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         RegisterImporters();
     }
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+
     // Регистрирует импортёры форматов.
     private void RegisterImporters()
     {
@@ -129,7 +167,7 @@ public class ModelImportManager : MonoBehaviour
 
         importers.Add(new STLImporter());
         importers.Add(new FBXImporter());
-        importers.Add(new GltfImporter());                 
+        importers.Add(new GltfImporter());
         importers.Add(new OBJImporter());
     }    
     // Ищет импортёр по расширению.

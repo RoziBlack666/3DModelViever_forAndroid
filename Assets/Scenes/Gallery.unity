@@ -163,15 +163,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 163c2573a4f7f1245b216399e90cfed8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriangleShatterEffect
-  fragmentCount: 75
-  animationDuration: 0.9
-  explosionForce: 180
-  horizontalRandomness: 100
-  verticalRandomness: 120
-  minRotationSpeed: -360
-  maxRotationSpeed: 360
-  fragmentScale: 1
-  isPlaying: 0
 --- !u!1 &59153577
 GameObject:
   m_ObjectHideFlags: 0
@@ -3044,7 +3035,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 429547841}
         m_TargetAssemblyTypeName: GalleryController, Assembly-CSharp
-        m_MethodName: onClickButPlay
+        m_MethodName: OnClickButPlay
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

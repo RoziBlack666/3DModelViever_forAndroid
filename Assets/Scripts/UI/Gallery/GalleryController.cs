@@ -25,27 +25,24 @@ public class GalleryController : MonoBehaviour
 
     private bool isDeleting;
 
-
     // ID модели -> карточка.
     private readonly Dictionary<string, GameObject> modelCards = new Dictionary<string, GameObject>();
+
 
     private void OnEnable()
     {
         SubscribeToImportEvents();
     }
-
     private void OnDisable()
     {
         UnsubscribeFromImportEvents();
     }
-
     private void Start()
     {
         Initialize();
         SubscribeToImportEvents();
         LoadAllModels();
     }
-
     private void Update()
     {
         // Аппаратная кнопка Back на Android.
@@ -89,20 +86,6 @@ public class GalleryController : MonoBehaviour
 
     }
 
-    // Обработка аппаратной кнопки Back.
-    private void HandleBackButton()
-    {
-        if (previewController != null &&
-            previewController.IsOpened)
-        {
-            ClosePreview();
-        }
-        else
-        {
-            OnClickButBack();
-        }
-    }
-
     // Возврат из предпросмотра.
     public void ClosePreview()
     {
@@ -113,7 +96,6 @@ public class GalleryController : MonoBehaviour
 
         galleryUI.SetPreviewMode(false);
     }
-
     // Переход в главное меню.
     public void OnClickButBack()
     {
@@ -127,16 +109,75 @@ public class GalleryController : MonoBehaviour
         if (sceneController != null)
             sceneController.OpenMainScene();
     }
-    // Обработка нажатия кнопки удаления.
 
-    /// <summary>
-    /// Обработка нажатия кнопки удаления.
-    /// </summary>
+    // Открытие выбранной модели в Viewer.
+    public void OnClickButPlay()
+    {
+        if (isDeleting)
+            return;
+        if (previewController == null || !previewController.IsOpened)
+        {
+            Debug.LogWarning("Сначала необходимо выбрать модель.");
+            return;
+        }
+        if (ModelStorageManager.Instance == null)
+        {
+            Debug.LogError("ModelStorageManager не найден.");
+            return;
+        }
+
+        RectTransform currentCard = previewController.GetCurrentItem();
+
+        if (currentCard == null)
+        {
+            Debug.LogError("Не удалось получить выбранную карточку.");
+            return;
+        }
+
+        const string prefix = "Model_";
+
+        if (!currentCard.gameObject.name.StartsWith(prefix))
+        {
+            Debug.LogError("Не удалось определить ID модели.");
+            return;
+        }
+
+        string modelId = currentCard.gameObject.name.Substring(prefix.Length);
+        ModelData selectedModel = null;
+
+        foreach (ModelData model in ModelStorageManager.Instance.Models)
+        {
+            if (model.id == modelId)
+            {
+                selectedModel = model;
+                break;
+            }
+        }
+
+        if (selectedModel == null)
+        {
+            Debug.LogError("Выбранная модель отсутствует в хранилище.");
+            return;
+        }
+
+        ViewerLaunchData.SetModel(selectedModel.id);
+
+        if (sceneController != null)
+        {
+            sceneController.OpenViewer();
+        }
+        else
+        {
+            Debug.LogError("SceneController не назначен.");
+            ViewerLaunchData.Clear();
+        }
+    }
+
+    // Обработка нажатия кнопки удаления.
     public void OnClickButTrash()
     {
         if (isDeleting)
             return;
-
         if (previewController == null || !previewController.IsOpened)
         {
             Debug.LogWarning("Сначала необходимо открыть модель.");
@@ -158,26 +199,20 @@ public class GalleryController : MonoBehaviour
         }
 
         string modelId = currentCard.gameObject.name.Substring(prefix.Length);
-
         isDeleting = true;
 
-        // Если эффект не назначен, удаляем без анимации.
         if (shatterEffect == null)
         {
             FinishDeletion(modelId);
             return;
         }
-
-        // Сначала анимация, затем удаление из хранилища.
         shatterEffect.Play(currentCard, () =>
         {
             FinishDeletion(modelId);
         });
     }
 
-    /// <summary>
-    /// Завершение удаления модели после анимации.
-    /// </summary>
+    // Завершение удаления модели после анимации.
     private void FinishDeletion(string modelId)
     {
         if (ModelStorageManager.Instance == null)
@@ -193,7 +228,6 @@ public class GalleryController : MonoBehaviour
         {
             Debug.LogError("Не удалось удалить модель: " + modelId);
 
-            // Возвращаем карточку, если удаление не удалось.
             RectTransform currentCard = previewController.GetCurrentItem();
 
             if (currentCard != null)
@@ -203,24 +237,28 @@ public class GalleryController : MonoBehaviour
             return;
         }
 
-        // Удаляем карточку из словаря.
         if (modelCards.TryGetValue(modelId, out GameObject card))
             modelCards.Remove(modelId);
 
-        // Удаляем её из списка предпросмотра и выбираем следующую.
-        bool hasRemainingModels =
-            previewController.RemoveCurrentItemAfterDeletion();
-
+        bool hasRemainingModels = previewController.RemoveCurrentItemAfterDeletion();
         galleryUI.SetPreviewMode(hasRemainingModels);
-
         Debug.Log("Модель успешно удалена: " + modelId);
 
         isDeleting = false;
     }
-
-
-
-
+    // Обработка аппаратной кнопки Back.
+    private void HandleBackButton()
+    {
+        if (previewController != null &&
+            previewController.IsOpened)
+        {
+            ClosePreview();
+        }
+        else
+        {
+            OnClickButBack();
+        }
+    }
     // Подписка на события импорта.
     private void SubscribeToImportEvents()
     {
@@ -230,7 +268,6 @@ public class GalleryController : MonoBehaviour
             ModelImportManager.Instance.ModelAdded += OnModelAdded;
         }
     }
-
     private void UnsubscribeFromImportEvents()
     {
         if (ModelImportManager.Instance != null)
@@ -238,7 +275,6 @@ public class GalleryController : MonoBehaviour
             ModelImportManager.Instance.ModelAdded -= OnModelAdded;
         }
     }
-
     // Загрузка всех сохранённых моделей.
     private void LoadAllModels()
     {
@@ -263,7 +299,6 @@ public class GalleryController : MonoBehaviour
             $"Gallery: загружено карточек: {modelCards.Count}"
         );
     }
-
     // Обработка импорта новой модели.
     private void OnModelAdded(ModelData modelData)
     {
@@ -272,7 +307,6 @@ public class GalleryController : MonoBehaviour
 
         CreateModelCard(modelData);
     }
-
     // Создание карточки модели.
     private void CreateModelCard(ModelData modelData)
     {
@@ -355,7 +389,6 @@ public class GalleryController : MonoBehaviour
 
         modelCards.Add(modelData.id, card);
     }
-
     // Открытие выбранной модели.
     private void OpenPreview(int index)
     {
@@ -369,7 +402,6 @@ public class GalleryController : MonoBehaviour
             galleryUI.SetPreviewMode(true);
         }
     }
-
     // Загрузка изображения превью.
     private void LoadPreview(ModelData modelData, Image targetImage)
     {
@@ -399,7 +431,6 @@ public class GalleryController : MonoBehaviour
         targetImage.sprite = sprite;
         targetImage.preserveAspect = true;
     }
-
     // Удаление всех карточек.
     private void ClearGallery()
     {

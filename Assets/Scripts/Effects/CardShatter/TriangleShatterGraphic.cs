@@ -2,9 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Отображает треугольные фрагменты изображения и управляет их движением.
-/// </summary>
+// Отображает треугольные фрагменты изображения и управляет их движением.
 public class TriangleShatterGraphic : MaskableGraphic
 {
     private Texture2D sourceTexture;

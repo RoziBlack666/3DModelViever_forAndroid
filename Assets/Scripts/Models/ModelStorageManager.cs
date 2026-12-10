@@ -9,6 +9,17 @@ using UnityEngine;
 // Все пути в ModelData хранятся относительно Application.persistentDataPath.
 public class ModelStorageManager : MonoBehaviour
 {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void CreateInstanceBeforeSceneLoad()
+    {
+        if (Instance != null)
+            return;
+
+        GameObject managerObject = new GameObject("ModelStorageManager");
+
+        managerObject.AddComponent<ModelStorageManager>();
+    }
+
     public static ModelStorageManager Instance { get; private set; }
     public IReadOnlyList<ModelData> Models => models;
 

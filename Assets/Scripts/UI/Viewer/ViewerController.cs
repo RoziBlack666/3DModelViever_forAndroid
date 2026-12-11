@@ -8,6 +8,7 @@ public class ViewerController : MonoBehaviour
 
     [Header("Camera")]
     [SerializeField] private ViewerCameraFitter cameraFitter;
+    [SerializeField] private CameraController cameraController;
 
     [Header("Scene")]
     [SerializeField] private SceneController sceneController;
@@ -47,6 +48,16 @@ public class ViewerController : MonoBehaviour
         if (modelContainer == null || cameraFitter == null)
         {
             Debug.LogError("ViewerController: не назначены компоненты.");
+            return;
+        }
+        if (cameraController == null && Camera.main != null)
+        {
+            cameraController = Camera.main.GetComponent<CameraController>();
+        }
+        if (cameraController == null)
+        {
+            Debug.LogError("ViewerController: CameraController не найден.");
+
             return;
         }
 
@@ -114,8 +125,8 @@ public class ViewerController : MonoBehaviour
         currentModel.transform.localScale = Vector3.one;
 
         currentModel.SetActive(true);
-
         cameraFitter.FitModel(currentModel);
+        cameraController.SetTarget(currentModel);
 
         Debug.Log("Viewer: модель открыта Ч " + data.modelName);
     }

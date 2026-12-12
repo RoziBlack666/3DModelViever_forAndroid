@@ -1412,8 +1412,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardShatterEffect
   effectRoot: {fileID: 584970707}
-  columns: 13
-  rows: 13
+  columns: 20
+  rows: 20
   duration: 0.9
   minSpeed: 85
   maxSpeed: 660

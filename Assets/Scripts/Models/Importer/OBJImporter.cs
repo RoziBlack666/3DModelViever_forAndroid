@@ -169,7 +169,8 @@ public class OBJImporter : IModelImporter
         MeshRenderer meshRenderer = model.AddComponent<MeshRenderer>();
 
         meshFilter.sharedMesh = mesh;
-        meshRenderer.sharedMaterial = CreateDefaultMaterial();
+        meshRenderer.sharedMaterial = ModelMaterialManager.CreateMaterial("OBJ_Default");
+        ModelMaterialManager.ConfigureRenderer(meshRenderer);
 
         Debug.Log($"OBJ импортирован: {model.name}. " + $"Вершин: {vertices.Count}, " + $"Треугольников: {triangles.Count / 3}");
 
@@ -250,27 +251,7 @@ public class OBJImporter : IModelImporter
         triangles.Add(indexA);
         triangles.Add(indexB);
         triangles.Add(indexC);
-    }
-
-    // Создаёт материал по умолчанию.
-    private Material CreateDefaultMaterial()
-    {
-        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-
-        if (shader == null)
-            shader = Shader.Find("Standard");
-
-        if (shader == null)
-            shader = Shader.Find("Sprites/Default");
-
-        if (shader == null)
-            throw new Exception("Не удалось найти Shader для материала.");
-
-        Material material = new Material(shader);
-        material.color = Color.white;
-
-        return material;
-    }
+    }   
 
     private float ParseFloat(string value)
     {

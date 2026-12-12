@@ -191,23 +191,40 @@ public class ModelStorageManager : MonoBehaviour
         if (model == null || imageBytes == null || imageBytes.Length == 0)
             return false;
 
+        string fileName = model.id + ".png";
+        string absolutePath = Path.Combine(PreviewsFolderPath, fileName);
+        string temporaryPath = absolutePath + ".tmp";
+
         try
         {
-            string fileName = model.id + ".png";
-            string absolutePath = Path.Combine(PreviewsFolderPath, fileName);
-            File.WriteAllBytes(absolutePath, imageBytes);
+            Directory.CreateDirectory(PreviewsFolderPath);
+
+            // Сначала полностью записываем временный файл.
+            File.WriteAllBytes(temporaryPath, imageBytes);
+
+            // Заменяем старое изображение новым.
+            if (File.Exists(absolutePath))
+                File.Delete(absolutePath);
+
+            File.Move(temporaryPath, absolutePath);
+
             model.previewPath = NormalizeRelativePath(Path.Combine(PreviewsFolderName, fileName));
+
             SaveDatabase();
 
             return true;
         }
-        catch (Exception e)
+        catch (Exception exception)
         {
-            Debug.LogError("Не удалось сохранить превью: " + e.Message);
+            Debug.LogError("Не удалось сохранить превью: " + exception);
+
+            if (File.Exists(temporaryPath))
+                File.Delete(temporaryPath);
 
             return false;
         }
     }
+
     //Загружает базу, одновременно поддерживая старые абсолютные пути.
     public void LoadDatabase()
     {

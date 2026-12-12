@@ -2,20 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ModelImportManager : MonoBehaviour
-{
-    //[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    //private static void CreateInstanceBeforeSceneLoad()
-    //{
-    //    if (Instance != null)
-    //        return;
-
-    //    GameObject managerObject = new GameObject("ModelImportManager");
-
-    //    managerObject.AddComponent<ModelImportManager>();
-    //}
-   
+{       
 
     public static ModelImportManager Instance { get; private set; }
     private readonly List<IModelImporter> importers = new List<IModelImporter>
@@ -84,10 +74,15 @@ public class ModelImportManager : MonoBehaviour
             return;
         }
 
-        // Уведомляем GalleryController о новой модели.
+        // Уведомляем систему о добавлении модели.
         ModelAdded?.Invoke(modelData);
 
-        Debug.Log($"Модель добавлена в галерею: {modelData.modelName}");
+        // Передаём ID модели в Viewer.
+        ViewerLaunchData.SetModel(modelData.id);
+
+        // Открываем просмотрщик.
+        SceneManager.LoadScene("Viewer");
+        Debug.Log("Модель импортирована и передана в Viewer: " + modelData.modelName);
     }
     public async void LoadModelForViewer(ModelData modelData)
     {

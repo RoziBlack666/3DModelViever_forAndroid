@@ -13,6 +13,9 @@ public class ViewerController : MonoBehaviour
     [Header("Scene")]
     [SerializeField] private SceneController sceneController;
 
+    [Header("Preview")]
+    [SerializeField] private ModelPreviewManager previewManager;
+
     private GameObject currentModel;
 
     private void Start()
@@ -60,6 +63,16 @@ public class ViewerController : MonoBehaviour
 
             return;
         }
+        if (previewManager == null)
+        {
+            previewManager = GetComponent<ModelPreviewManager>();
+        }
+
+        if (previewManager == null)
+        {
+            Debug.LogError("ViewerController: ModelPreviewManager не найден.");
+            return;
+        }
 
         string modelId = ViewerLaunchData.ConsumeModelId();
 
@@ -88,7 +101,7 @@ public class ViewerController : MonoBehaviour
 
         ModelImportManager.Instance.LoadModelForViewer(selectedModel);
     }
-
+     
     private void SubscribeEvents()
     {
         if (ModelImportManager.Instance != null)
@@ -120,15 +133,43 @@ public class ViewerController : MonoBehaviour
         currentModel = model;
 
         currentModel.transform.SetParent(modelContainer, false);
+        SetLayerRecursively(currentModel, LayerMask.NameToLayer("Model"));
         currentModel.transform.localPosition = Vector3.zero;
         currentModel.transform.localRotation = Quaternion.identity;
         currentModel.transform.localScale = Vector3.one;
 
         currentModel.SetActive(true);
+
+        // Настраиваем положение камеры.
         cameraFitter.FitModel(currentModel);
+
+        // Передаём модель контроллеру камеры.
         cameraController.SetTarget(currentModel);
 
+        // Передаём данные модели менеджеру превью.
+        if (previewManager != null)
+        {
+            previewManager.SetCurrentModel(data);
+        }
+        else
+        {
+            Debug.LogError("ModelPreviewManager не назначен.");
+        }
+
         Debug.Log("Viewer: модель открыта — " + data.modelName);
+    }
+
+    private void SetLayerRecursively(GameObject obj, int layer)
+    {
+        if (obj == null || layer < 0)
+            return;
+
+        obj.layer = layer;
+
+        foreach (Transform child in obj.transform)
+        {
+            SetLayerRecursively(child.gameObject, layer);
+        }
     }
 
     private void OnImportFailed(string message)

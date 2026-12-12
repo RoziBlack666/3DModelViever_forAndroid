@@ -2501,22 +2501,18 @@ MonoBehaviour:
   elements:
   - {fileID: 1092759605}
   - {fileID: 515462204}
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 334997064}
   - {fileID: 1463085714}
   - {fileID: 578529565}
   - {fileID: 1856038082}
   - {fileID: 851049075}
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 1330261700}
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 2001298217}
   - {fileID: 115939501}
   - {fileID: 822429296}
   - {fileID: 1872277633}
+  - {fileID: 289366526}
+  - {fileID: 1569907518}
 --- !u!1 &936124787
 GameObject:
   m_ObjectHideFlags: 0

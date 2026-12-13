@@ -441,8 +441,16 @@ public class ModelStorageManager : MonoBehaviour
 
         extension = extension.ToLowerInvariant();
 
-        return extension == ".obj" || extension == ".stl" || extension == ".fbx" ||
-               extension == ".glb" || extension == ".gltf";
+        // ВРЕМЕННЫЙ ЗАПРЕТ: блокируем сохранение fbx, mtl, glb, glTF
+        if (extension == ".fbx" || extension == ".mtl" || extension == ".glb" || extension == ".gltf")
+        {
+            Debug.LogWarning($"ModelStorageManager: Сохранение формата {extension} временно запрещено.");
+            return false;
+        }
+
+        return extension == ".obj" || extension == ".stl";
+        //return extension == ".obj" || extension == ".stl" || extension == ".fbx" ||
+        //       extension == ".glb" || extension == ".gltf";
     }
 
     private void InitializeStorage()

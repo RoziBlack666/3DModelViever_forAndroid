@@ -338,8 +338,7 @@ public class CameraController : MonoBehaviour
 
     private void HandlePan(Touch touch0, Touch touch1)
     {
-        Vector2 averageDelta =
-            (touch0.delta + touch1.delta) * 0.5f;
+        Vector2 averageDelta = (touch0.delta + touch1.delta) * 0.5f;
 
         Pan(averageDelta);
     }
@@ -349,17 +348,13 @@ public class CameraController : MonoBehaviour
         if (delta.sqrMagnitude < 0.001f)
             return;
 
-        float distance = Vector3.Distance(
-            targetCamera.transform.position,
-            pivotPoint
-        );
+        float distance = Vector3.Distance(targetCamera.transform.position, pivotPoint);
+        float scale = distance / Mathf.Max(1, Screen.height) * panSpeed;
 
-        float scale =
-            distance / Mathf.Max(1, Screen.height) * panSpeed;
+        Vector3 translation = targetCamera.transform.right * delta.x * scale + targetCamera.transform.up * delta.y * scale;
 
-        Vector3 translation =
-            targetCamera.transform.right * delta.x * scale +
-            targetCamera.transform.up * delta.y * scale;
+        //Меняем направление смещение, что бы следовало за пальцами
+        translation *= -1;
 
         // Перемещаем камеру и точку вращения вместе.
         // Координаты модели при этом не меняются.
@@ -381,8 +376,7 @@ public class CameraController : MonoBehaviour
         Mouse mouse = Mouse.current;
 
         // Не взаимодействуем с моделью через UI.
-        if (EventSystem.current != null &&
-            EventSystem.current.IsPointerOverGameObject())
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 
         // Левая кнопка — вращение.

@@ -38,13 +38,20 @@ public class ThemeManager : MonoBehaviour
         {
             Debug.LogWarning("ThemeManager: тема не задана.");
             return;
-        }
+        }        
 
         currentTheme = theme;
 
         SaveTheme();
         //Говорим всем объектам сцены, что тема изменилась
         OnThemeChanged?.Invoke(currentTheme); 
+    }
+    public void SetThemeByIndex(int index)
+    {
+        if (index >= 0 && index < themes.Length)
+        {
+            SetTheme(themes[index]);
+        }
     }
 
     private void SaveTheme()
@@ -61,7 +68,7 @@ public class ThemeManager : MonoBehaviour
             return;
         }
 
-        string savedThemeName = PlayerPrefs.GetString(ThemeKey);
+        string savedThemeName = PlayerPrefs.GetString(ThemeKey);        
 
         foreach (ThemeData theme in themes)
         {

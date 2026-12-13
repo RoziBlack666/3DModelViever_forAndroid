@@ -300,6 +300,7 @@ GameObject:
   - component: {fileID: 195413879}
   - component: {fileID: 195413880}
   - component: {fileID: 195413881}
+  - component: {fileID: 195413882}
   m_Layer: 5
   m_Name: ToggleDarkTheme
   m_TagString: Untagged
@@ -375,22 +376,22 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1277934038}
-        m_TargetAssemblyTypeName: ThemeManager, Assembly-CSharp
-        m_MethodName: SetTheme
-        m_Mode: 2
+      - m_Target: {fileID: 195413881}
+        m_TargetAssemblyTypeName: ThemeToggle, Assembly-CSharp
+        m_MethodName: OnToggleChanged
+        m_Mode: 6
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 3fd7bba1e5f28cf4eba357a0c884a9c6, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ThemeData, Assembly-CSharp
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 195413881}
-        m_TargetAssemblyTypeName: ThemeToggle, Assembly-CSharp
-        m_MethodName: OnToggleChanged
-        m_Mode: 6
+      - m_Target: {fileID: 195413882}
+        m_TargetAssemblyTypeName: ThemeUIProxy, Assembly-CSharp
+        m_MethodName: SelectTheme
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -414,6 +415,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeToggle
   toggle: {fileID: 0}
   theme: {fileID: 11400000, guid: 3fd7bba1e5f28cf4eba357a0c884a9c6, type: 2}
+--- !u!114 &195413882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195413878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d70b18c5be1784caa0ebd917c71495, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIProxy
 --- !u!1 &205498006
 GameObject:
   m_ObjectHideFlags: 0
@@ -749,6 +762,7 @@ GameObject:
   - component: {fileID: 464782912}
   - component: {fileID: 464782913}
   - component: {fileID: 464782914}
+  - component: {fileID: 464782915}
   m_Layer: 5
   m_Name: ToggleMyTheme
   m_TagString: Untagged
@@ -824,18 +838,6 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1277934038}
-        m_TargetAssemblyTypeName: ThemeManager, Assembly-CSharp
-        m_MethodName: SetTheme
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 4b49d52095350304882c8513aaa14667, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ThemeData, Assembly-CSharp
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 464782914}
         m_TargetAssemblyTypeName: ThemeToggle, Assembly-CSharp
         m_MethodName: OnToggleChanged
@@ -844,6 +846,18 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 464782915}
+        m_TargetAssemblyTypeName: ThemeUIProxy, Assembly-CSharp
+        m_MethodName: SelectTheme
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -863,6 +877,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeToggle
   toggle: {fileID: 0}
   theme: {fileID: 11400000, guid: 4b49d52095350304882c8513aaa14667, type: 2}
+--- !u!114 &464782915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464782911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d70b18c5be1784caa0ebd917c71495, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIProxy
 --- !u!1 &491002699
 GameObject:
   m_ObjectHideFlags: 0
@@ -874,6 +900,7 @@ GameObject:
   - component: {fileID: 491002700}
   - component: {fileID: 491002701}
   - component: {fileID: 491002702}
+  - component: {fileID: 491002703}
   m_Layer: 5
   m_Name: ToggleBlueTheme
   m_TagString: Untagged
@@ -949,18 +976,6 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1277934038}
-        m_TargetAssemblyTypeName: ThemeManager, Assembly-CSharp
-        m_MethodName: SetTheme
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: ed2eb954eb7c59a41be36212d8b77d46, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ThemeData, Assembly-CSharp
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 491002702}
         m_TargetAssemblyTypeName: ThemeToggle, Assembly-CSharp
         m_MethodName: OnToggleChanged
@@ -969,6 +984,18 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 491002703}
+        m_TargetAssemblyTypeName: ThemeUIProxy, Assembly-CSharp
+        m_MethodName: SelectTheme
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -988,6 +1015,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeToggle
   toggle: {fileID: 0}
   theme: {fileID: 11400000, guid: ed2eb954eb7c59a41be36212d8b77d46, type: 2}
+--- !u!114 &491002703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 491002699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d70b18c5be1784caa0ebd917c71495, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIProxy
 --- !u!1 &503384859
 GameObject:
   m_ObjectHideFlags: 0
@@ -2751,6 +2790,7 @@ GameObject:
   - component: {fileID: 959121658}
   - component: {fileID: 959121659}
   - component: {fileID: 959121660}
+  - component: {fileID: 959121661}
   m_Layer: 5
   m_Name: ToggleLightTheme
   m_TagString: Untagged
@@ -2826,18 +2866,6 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1277934038}
-        m_TargetAssemblyTypeName: ThemeManager, Assembly-CSharp
-        m_MethodName: SetTheme
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 729670c7d433bc74b91e8f920646cee2, type: 2}
-          m_ObjectArgumentAssemblyTypeName: ThemeData, Assembly-CSharp
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 959121660}
         m_TargetAssemblyTypeName: ThemeToggle, Assembly-CSharp
         m_MethodName: OnToggleChanged
@@ -2846,6 +2874,18 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 959121661}
+        m_TargetAssemblyTypeName: ThemeUIProxy, Assembly-CSharp
+        m_MethodName: SelectTheme
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2865,6 +2905,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeToggle
   toggle: {fileID: 0}
   theme: {fileID: 11400000, guid: 729670c7d433bc74b91e8f920646cee2, type: 2}
+--- !u!114 &959121661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959121657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d70b18c5be1784caa0ebd917c71495, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeUIProxy
 --- !u!1 &1025070149
 GameObject:
   m_ObjectHideFlags: 0

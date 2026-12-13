@@ -1728,11 +1728,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   targetCamera: {fileID: 0}
-  rotationSpeed: 2
-  zoomSpeed: 2
+  rotationSpeed: 0.4
+  zoomSpeed: 0.4
   minDistanceMultiplier: 0.15
   maxDistanceMultiplier: 10
-  panSpeed: 2
+  panSpeed: 0.4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
